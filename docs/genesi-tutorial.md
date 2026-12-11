@@ -16,11 +16,10 @@ Genesi by bassimat is a Max for Live MIDI effect. A grid of cells evolves with B
 
 | Control | What it does |
 |---|---|
-| Grid cells | Click to toggle a cell, or drag to paint several cells. Painting saves the grid as the starting pattern. Sage cells can play notes, outlined cells are cooling, and orange marks a firing root note. Small rings mark the voices’ last selected cells and can remain visible during a rest. |
-| Generation history | The bars beneath the grid show the number of firing cells in the last 16 generations. Orange marks the latest generation. Freeze pauses automatic updates. Next Gen adds one bar, and Restart clears the history. |
+| Grid cells | Click to toggle a cell, or drag to paint several cells. Painting saves the grid as the starting pattern. Amber note labels mark the root. Colored dots show each voice’s last selected cell and can remain visible during a rest. |
 | Root, Octave, Span, Scale | Set the root note, transpose the grid by octaves, choose how many octaves it covers, and select the scale. |
 | Evolve Every | Sets the interval between automatic generations, independent of each voice’s Rate. **D** means dotted, **T** triplet, and **G** golden-ratio timing. |
-| Rule | Chooses how cells evolve. **Conway** uses the classic birth and survival rules. **HighLife** adds births at six neighbors. **Seeds** births cells at two neighbors and keeps them alive for one generation. **Brian’s Brain** is the default for new instances. A resting cell fires when it has exactly two firing neighbors. Firing cells can play notes, then spend one generation cooling, shown with a dim outline. Grid edges wrap. Saved devices keep their selected rule. |
+| Rule | Chooses how cells evolve. **Conway** uses the classic birth and survival rules. **HighLife** adds births at six neighbors. **Seeds** births cells at two neighbors and keeps them alive for one generation. **Brian’s Brain** is the default for new instances. A resting cell fires when it has exactly two firing neighbors. Firing cells can play notes, then spend one generation cooling. Grid edges wrap. Saved devices keep their selected rule. |
 | Starting Pattern and Load | Select a preset to preview it. **Load** replaces the grid and saves it as the starting pattern. Large presets can switch to 16×16. |
 | Freeze / Unfreeze | Pauses or resumes automatic evolution. Playback continues from the current grid while frozen. |
 | Randomize | Generates a random grid and saves it as the starting pattern. |
