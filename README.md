@@ -23,3 +23,15 @@ Use Genesi with Ableton Live 12 and Max for Live. Place it before an instrument 
 - [Download Genesi.amxd](https://raw.githubusercontent.com/bassimatte/officina-m4l/main/Genesi.amxd)
 - [Download Genesi Voice Receiver.amxd](https://raw.githubusercontent.com/bassimatte/officina-m4l/main/Genesi%20Voice%20Receiver.amxd)
 - [Read the Genesi tutorial](docs/genesi-tutorial.md)
+
+## Plateau
+
+![Illustration of the horizontal Plateau panel](docs/plateau.svg)
+
+Plateau is a stereo reverb based on Valley Audio's Plateau algorithm. This Max for Live port includes the original Dattorro tank, a compact horizontal panel, and six Live presets.
+
+- [Download the complete Plateau package](Plateau-for-Max-for-Live.zip) for macOS Apple Silicon and Max 9
+- [Read the installation and controls guide](docs/plateau-guide.md)
+- [Browse the source and license files](Plateau)
+
+Install the included `plateau~.mxo` external before opening the device. The `.amxd` alone cannot process audio.
