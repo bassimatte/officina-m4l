@@ -1,0 +1,92 @@
+// Anello. The general octave-glissando principle is described in
+// Roger N. Shepard (1964), doi:10.1121/1.1919362, and Music and Computers,
+// https://sites.music.columbia.edu/cmc/MusicAndComputers/chapter4/04_02.php.
+
+smoothFade(value, lower, upper) {
+    t = clip((value - lower) / (upper - lower), 0, 1);
+    return t * t * (3 - 2 * t);
+}
+
+Param pitchShift(0, min=-36, max=36);
+Param rate(1.2, min=-8, max=8);
+Param span(6, min=2.5, max=10);
+Param color(0, min=-100, max=100);
+Param spread(70, min=0, max=100);
+Param outputDb(-12, min=-54, max=0);
+Param drone(0, min=0, max=1);
+Param midiPitch(57, min=0, max=127);
+Param midiVelocity(0, min=0, max=127);
+
+History travel(0);
+History runningRate(1.2);
+History centerKey(57);
+History windowWidth(6);
+History harmonicColor(0);
+History stereoWidth(0.7);
+History outputLevel(0.25118864);
+History articulation(0);
+History initialized(0);
+Data oscillatorPhase(12);
+
+dt = 1 / samplerate;
+fastSlew = 1 - exp(-dt / 0.012);
+slowSlew = 1 - exp(-dt / 0.032);
+isDrone = drone >= 0.5;
+centerKey = mix(centerKey, mix(midiPitch, 57, isDrone) + pitchShift, fastSlew);
+windowWidth = mix(windowWidth, span, slowSlew);
+runningRate = mix(runningRate, rate, slowSlew);
+harmonicColor = mix(harmonicColor, color * 0.01, slowSlew);
+stereoWidth = mix(stereoWidth, spread * 0.01, slowSlew);
+outputLevel = mix(outputLevel, pow(10, outputDb / 20), fastSlew);
+targetLevel = mix(midiVelocity / 127, 1, isDrone);
+gateTime = mix(0.062, 0.014, targetLevel > articulation);
+articulation = mix(articulation, targetLevel, 1 - exp(-dt / gateTime));
+
+travel = wrap(travel + runningRate * dt / 12, 0, 12);
+fundamentalCenter = 440 * pow(2, (centerKey - 69) / 12);
+evenAmount = max(harmonicColor, 0);
+oddAmount = max(-harmonicColor, 0);
+mid = 0;
+side = 0;
+amplitudeBound = 0;
+
+for (voice = 0; voice < 12; voice += 1) {
+    // Each voice travels around the same register, one octave apart.
+    // The raised-cosine window excludes both endpoints of the register,
+    // so the individual voice crossings occur at zero gain.
+    relativeOctave = wrap(voice + travel, 0, 12) - 6;
+    position = relativeOctave * 2 / windowWidth;
+    windowPhase = min(abs(position), 1) * pi * 0.5;
+    cosine = cos(windowPhase);
+    window = (abs(position) < 1) * cosine * cosine;
+
+    hz = fundamentalCenter * pow(2, relativeOctave);
+    step = hz * dt;
+    lowFade = smoothFade(hz, 18, 38);
+    highFade = 1 - smoothFade(step, 0.36, 0.48);
+    weight = window * lowFade * highFade;
+    initialPhase = (1 - initialized) * voice * 0.61803398875;
+    phase = wrap(peek(oscillatorPhase, voice) + initialPhase + min(step, 0.49), 0, 1);
+    poke(oscillatorPhase, phase, voice);
+
+    angle = phase * twopi;
+    harmonic2 = evenAmount * 0.53 * (1 - smoothFade(step * 2, 0.36, 0.48));
+    harmonic3 = oddAmount * 0.44 * (1 - smoothFade(step * 3, 0.36, 0.48));
+    harmonic4 = evenAmount * 0.18 * (1 - smoothFade(step * 4, 0.36, 0.48));
+    voiceSignal = sin(angle)
+        + harmonic2 * sin(2 * angle)
+        + harmonic3 * sin(3 * angle)
+        + harmonic4 * sin(4 * angle);
+    voiceSignal /= 1 + harmonic2 + harmonic3 + harmonic4;
+
+    weightedSignal = weight * voiceSignal;
+    mid += weightedSignal;
+    pan = clip(position, -1, 1) * stereoWidth;
+    side += weightedSignal * pan;
+    amplitudeBound += weight * (1 + abs(pan));
+}
+
+initialized = 1;
+gain = articulation * outputLevel / max(1, amplitudeBound);
+out1 = (mid - side) * gain;
+out2 = (mid + side) * gain;

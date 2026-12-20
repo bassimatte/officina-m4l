@@ -35,3 +35,13 @@ Plateau is a stereo reverb based on Valley Audio's Plateau algorithm. This Max f
 - [Browse the source and license files](Plateau)
 
 Install the included `plateau~.mxo` external before opening the device. The `.amxd` alone cannot process audio.
+
+## Anello
+
+Anello is a stereo Shepard–Risset instrument that creates the illusion of a continuously rising or falling pitch. Play it from a MIDI track or use Drone mode for a continuous sweep. Set Rate to zero for a static octave stack.
+
+- [Download Anello with six presets](Anello-for-Max-for-Live.zip)
+- [Read the installation and controls guide](Anello/README.md)
+- [Browse the source](Anello/source) and [MIT license](Anello/LICENSE)
+
+Requires Ableton Live 12 with Max for Live and Max 9.
