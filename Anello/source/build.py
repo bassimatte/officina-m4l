@@ -59,8 +59,8 @@ def label(text, rect, size, color, bold=False):
 box("panel", [0, 0, 576, 153], view=[0, 0, 576, 153],
     bgcolor=background, border=0, rounded=0, background=1, ignoreclick=1)
 label("Anello", [13, 9, 110, 31], 23, white, True)
-label("Shepard–Risset oscillator", [14, 42, 182, 16], 10, muted)
-label("Spectrum", [14, 66, 75, 15], 9, amber, True)
+label("Shepard–Risset oscillator", [14, 53, 182, 15], 10, muted)
+label("Spectrum", [14, 69, 75, 15], 9, amber, True)
 
 spectrum = box("spectroscope~", [20, 516, 180, 62], ins=2, outs=("",),
                view=[15, 85, 195, 53], bgcolor=display, fgcolor=amber, markercolor=border,
@@ -170,6 +170,9 @@ for index, controller in enumerate((120, 123)):
     channel_mode = obj(f"ctlin {controller}", 115 + index * 64, 293, 60, outs=("int", "int"))
     connect(channel_mode, clear)
 connect(clear, tracker)
+
+# Append the credit so Live parameter boxes retain their existing IDs.
+label("by bassimat", [14, 39, 110, 15], 9, muted)
 
 data = (json.dumps({"patcher": patch}, indent=2, ensure_ascii=False) + "\n").encode() + b"\0"
 container = b"ampf" + struct.pack("<I", 4) + b"iiii"
