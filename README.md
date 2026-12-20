@@ -50,6 +50,8 @@ Requires Ableton Live 12 with Max for Live and Max 9 on macOS. The frozen device
 
 ## Anello
 
+![Anello in Ableton Live showing the spectrum and waveform in Drone mode](docs/anello.png)
+
 Anello is a stereo Shepard–Risset instrument that creates the illusion of a continuously rising or falling pitch. Play it from a MIDI track or use Drone mode for a continuous sweep. Set Rate to zero for a static octave stack.
 
 - [Download Anello with six presets](Anello-for-Max-for-Live.zip)
