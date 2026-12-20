@@ -36,6 +36,18 @@ Plateau is a stereo reverb based on Valley Audio's Plateau algorithm. This Max f
 
 Install the included `plateau~.mxo` external before opening the device. The `.amxd` alone cannot process audio.
 
+## Emberfield
+
+![Emberfield’s stereo delay controls and frequency heat map](docs/emberfield.png)
+
+Emberfield is a stereo spectral delay that lets repeats spread into neighboring frequencies. Shape the tail with Diffusion and Tilt, sweep feedback across the stereo field, or freeze the spectrum into a moving texture. The live heat map shows the frequency content of the repeats as they evolve.
+
+- [Download Emberfield and eight Live presets](Emberfield-for-Max-for-Live.zip)
+- [Download Emberfield.amxd](Emberfield.amxd)
+- [Read the installation and controls guide](docs/emberfield-guide.md)
+
+Requires Ableton Live 12 with Max for Live and Max 9 on macOS. The frozen device includes the DSP and display in a single file.
+
 ## Anello
 
 Anello is a stereo Shepard–Risset instrument that creates the illusion of a continuously rising or falling pitch. Play it from a MIDI track or use Drone mode for a continuous sweep. Set Rate to zero for a static octave stack.
