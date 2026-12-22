@@ -1,12 +1,12 @@
 # Officina — Max for Live Devices
 
-A collection of Max for Live devices by bassimat.
+A collection of creative Max for Live devices by bassimat. Each device has its own licensing terms; see [Licenses](#licenses).
 
 ## Asteroidi
 
 ![Asteroidi in Ableton Live with four-wall mode and gravity enabled](docs/asteroidi.png)
 
-[Download Asteroidi.amxd](Asteroidi.amxd) · [Read the Asteroidi tutorial](docs/asteroidi-tutorial.md)
+[Download Asteroidi.amxd](Asteroidi.amxd) · [Read the Asteroidi tutorial](docs/asteroidi-tutorial.md) · [Bassimat Software License](LICENSE-BASSIMAT.md)
 
 Asteroidi is a gravity-driven MIDI generator. Particles bounce off the walls to trigger notes. Move the planets to bend their paths, choose a scale or build your own, and capture the latest 4 or 8 bars as a MIDI clip.
 
@@ -23,6 +23,7 @@ Use Genesi with Ableton Live 12 and Max for Live. Place it before an instrument 
 - [Download Genesi.amxd](https://raw.githubusercontent.com/bassimatte/officina-m4l/main/Genesi.amxd)
 - [Download Genesi Voice Receiver.amxd](https://raw.githubusercontent.com/bassimatte/officina-m4l/main/Genesi%20Voice%20Receiver.amxd)
 - [Read the Genesi tutorial](docs/genesi-tutorial.md)
+- [Bassimat Software License (Genesi and Voice Receiver)](LICENSE-BASSIMAT.md)
 
 ## Plateau
 
@@ -45,6 +46,7 @@ Emberfield is a stereo spectral delay that lets repeats spread into neighboring 
 - [Download Emberfield and eight Live presets](Emberfield-for-Max-for-Live.zip)
 - [Download Emberfield.amxd](Emberfield.amxd)
 - [Read the installation and controls guide](docs/emberfield-guide.md)
+- [Bassimat Software License](LICENSE-BASSIMAT.md)
 
 Requires Ableton Live 12 with Max for Live and Max 9 on macOS. The frozen device includes the DSP and display in a single file.
 
@@ -59,3 +61,19 @@ Anello is a stereo Shepard–Risset instrument that creates the illusion of a co
 - [Browse the source](Anello/source) and [MIT license](Anello/LICENSE)
 
 Requires Ableton Live 12 with Max for Live and Max 9.
+
+## Licenses
+
+Officina is a multi-license collection. The following terms apply to each device, not to the repository as a whole.
+
+| Device | Software license |
+| --- | --- |
+| Asteroidi | [Bassimat Software License](LICENSE-BASSIMAT.md) |
+| Genesi (including Voice Receiver) | [Bassimat Software License](LICENSE-BASSIMAT.md) |
+| Emberfield | [Bassimat Software License](LICENSE-BASSIMAT.md) |
+| Plateau | [GPL-3.0-or-later](Plateau/README.md#source-and-license) |
+| Anello | [MIT](Anello/LICENSE) |
+
+Asteroidi, Genesi and Emberfield can be used free of charge for personal and professional creative work, including commercial use of your own original musical output without royalties or mandatory attribution. Non-commercial redistribution of the covered software requires attribution and preservation of the license and notices; commercial redistribution or incorporation into a commercial software product or service requires prior written permission. The respective licenses of other devices, third-party components and separately licensed assets remain unaffected. Previously granted rights are preserved.
+
+For future releases of the three Bassimat devices, include `LICENSE-BASSIMAT.md` and any applicable third-party notices alongside the devices and presets. See [packaging guidance](docs/packaging.md). Existing downloadable device and ZIP files are unchanged.
