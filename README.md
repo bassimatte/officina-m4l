@@ -2,15 +2,17 @@
 
 A collection of creative Max for Live devices by bassimat. Each device has its own licensing terms; see [Licenses](#licenses).
 
-## Asteroidi
+## Asteroidi 2.0
 
-![Asteroidi in Ableton Live with four-wall mode and gravity enabled](docs/asteroidi.png)
+![Asteroidi 2.0 with the Tidal Choir preset on the Play tab](docs/asteroidi-2.png)
 
-[Download Asteroidi.amxd](Asteroidi.amxd) · [Read the Asteroidi tutorial](docs/asteroidi-tutorial.md) · [Bassimat Software License](LICENSE-BASSIMAT.md)
+Turn bouncing particles into MIDI melodies and chords. Give each wall its own pitch and rhythm, move planets to bend the paths, and capture up to 16 bars as a Session clip or MIDI file. Explore 86 presets and nine tabs directly in Live.
 
-Asteroidi is a gravity-driven MIDI generator. Particles bounce off the walls to trigger notes. Move the planets to bend their paths, choose a scale or build your own, and capture the latest 4 or 8 bars as a MIDI clip.
+Requires Ableton Live 12 with Max for Live and Max 9. Unzip the package and place **Asteroidi 2.0.amxd** before an instrument on a MIDI track. The optional macOS helper adds MIDI drag and drop.
 
-Requires Ableton Live 12 with Max for Live and Max 9. Place Asteroidi before an instrument on a MIDI track, choose a factory preset, and start Live’s transport.
+- [Download Asteroidi 2.0 (.zip)](https://raw.githubusercontent.com/bassimatte/officina-m4l/main/Asteroidi-2.0-for-Max-for-Live.zip)
+- [Read the tutorial](docs/asteroidi-tutorial.md) · [Source and build notes](Asteroidi%202%20Source/README.md) · [Bassimat Software License](LICENSE-BASSIMAT.md)
+- [Original Asteroidi for existing sets](Asteroidi.amxd) · [Original tutorial](docs/asteroidi-classic.md)
 
 ## Genesi
 

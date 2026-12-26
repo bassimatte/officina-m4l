@@ -1,69 +1,52 @@
-# Asteroidi tutorial
+# Asteroidi 2.0 tutorial
 
-Asteroidi by bassimat is a Max for Live MIDI effect. Particles move inside a field; when they strike a wall, they can trigger a note. Choose two or four walls, bend their paths with movable gravity planets, and shape the result with a scale, rhythm grid, and pitch range.
+[Download Asteroidi 2.0 for Max for Live](https://raw.githubusercontent.com/bassimatte/officina-m4l/main/Asteroidi-2.0-for-Max-for-Live.zip) · [Original device tutorial](https://github.com/bassimatte/officina-m4l/blob/main/docs/asteroidi-classic.md)
 
-## First patch
+Asteroidi turns wall hits into MIDI notes. Try the steps below to turn a handful of bouncing particles into a four-bar part you can edit in Live.
 
-1. Download [Asteroidi.amxd](../Asteroidi.amxd) and place it **before an instrument** on a MIDI track in Ableton Live 12 with Max for Live and Max 9.
-2. Start Live’s transport. Choose **Moonlit Keys** from the factory preset menu for a sparse introduction, or **Gravity Bass** to hear a preset with a planet. The preset menu groups sounds by musical use.
-3. Set **Pitch** to the center note you want, such as **C3**. Set **Spread** to the range around it: **±7 st** permits notes up to seven semitones above or below the center, then the selected scale filters the notes.
-4. Switch **Walls** between **2 Walls** and **4 Walls**. Two walls trigger on left and right strikes. Four walls add top and bottom strikes and diagonal motion.
-5. Turn **Planet** on and raise **Gravity**. Left-click an empty point in the field to add a planet, drag a planet to move it, and right-click or Control-click it to remove it. Start with one planet so you can hear how its position bends the paths.
-6. Click **Scatter** for a new arrangement of particle positions, pitch offsets, speeds, and velocities. When you find one you like, set **Pattern** to **Locked**; enter a **Seed** and use **Restart** to recall its starting cloud.
+![Asteroidi 2.0 Play tab with the Tidal Choir preset](asteroidi-2.png)
 
-![Asteroidi in Ableton Live with four-wall mode and gravity enabled](asteroidi.png)
+## 1. Start with a sparse melody
 
-## Particles and pitch
+1. Unzip the package. In **Ableton Live 12 with Max for Live and Max 9**, drag **Asteroidi 2.0.amxd** onto a MIDI track before a piano, pluck or synth. The device generates MIDI only.
+2. Select **Classic Sparse → Moonlit Keys** in the preset menu beside the title. Start Live’s transport. If the button beneath the field says **Play**, click it.
+3. On **Play**, drag **Pitch** to C3 and **Spread** to ±7 semitones. Set **Root** to C and choose **Minor Pent.** from the Scale menu at the bottom right. The melody now stays within seven semitones of C3, filtered by the scale.
+4. Choose **2 Walls**. Only the left and right edges trigger notes. Switch to **4 Walls** to hear the top and bottom contribute. Reduce Density if the pattern gets crowded.
 
-| Control | What it does |
-|---|---|
-| Density | Sets the number of active particles. More particles usually mean more wall hits. |
-| Pitch | Sets the center pitch, displayed as an Ableton note name such as C3. |
-| Speed | Sets the base motion rate relative to Live’s tempo. Lower values leave more space between hits. |
-| Spread | Sets a **bipolar** range in semitones around Pitch. Changing it also changes the particles’ vertical spread when vertical motion is active. |
-| Root, Scale | Select the pitch classes allowed by the scale. The scale menu includes common modes, jazz, symmetric, regional, pentatonic, bebop, and Custom scales. |
-| Scale Notes | Click keys to edit the allowed notes. The highlighted key marks the root; editing creates a custom scale. |
-| Pitch Source | **Particle** gives each particle a pitch offset. **Wall Position** maps the strike point along a wall to a scale note within Spread. |
-| Low, High | Set the ends of the MIDI velocity range. Particle accents place hits between them. |
-| Hit Chance | Sets the probability that a wall strike produces a note. At zero, strikes are silent. |
+## 2. Give the walls different roles
 
-The pitch is attached to a particle when **Pitch Source** is **Particle**. With **Wall Position**, the point of impact chooses the note instead. Both modes use Pitch, Spread, Root, and Scale.
+Click the left edge of the particle field to open **Walls**. Set its transposition to −12 st. Click the right edge and leave it at 0. Listen for a low answer to the higher notes. Try reducing the top wall’s chance to 25% or setting it to zero to mute it. Each wall also has a velocity multiplier, gate multiplier and MIDI channel. Transposition happens after scale selection.
 
-## Motion and gravity
+Switch **Pitch Source** from Particle to Wall Position. In Particle mode the pitch travels with each dot. In Wall Position mode the point of impact chooses the note. Evolving lets a particle’s pitch drift over successive hits.
 
-| Control | What it does |
-|---|---|
-| Walls | **2 Walls** uses left and right collisions. **4 Walls** adds top and bottom collisions. |
-| Planet | Turns gravity planets on or off. If no planet is stored when you turn it on, Asteroidi adds one in the center. |
-| Gravity | Sets attraction strength. At zero, planets do not bend particle paths. |
-| Field | Left-click empty space to add a planet; drag a planet to move it; right-click or Control-click a planet to remove it. Removing the last planet turns Planet off. |
-| Scatter | Immediately reshuffles particle positions, pitch offsets, speeds, and velocities. |
-| Auto Scatter | Reshuffles every 1, 2, 4, 8, or 16 Live bars. **Off** disables it. The count restarts when playback starts, you scatter manually, or you change the interval. |
+## 3. Bend the pattern
 
-A planet can pull particles into new paths even in **2 Walls** mode; the left and right walls still define the note triggers there. If a gravity preset feels busy, reduce Gravity or Density, move its planet, or begin with a preset whose Planet switch is off.
+Click empty space in the field to add a planet and open **Planets**. Drag it off-centre, set Force to Attract and raise Gravity slowly. Try Repel, Orbit or Pulse on a second planet. Set Movement above zero and change Period to hear the orbit change over several bars. Right-click a planet to remove it. You can have up to 12.
 
-## Timing, MIDI input, and voices
+On **Motion**, try Bounce, Exchange or Trigger. Trigger uses the left wall’s settings for particle collisions. Use Rescue after if the field goes quiet for too long.
 
-| Control | What it does |
-|---|---|
-| Quantize | Moves a wall hit to the next grid boundary. Options include **Off**, note divisions through 1/32, triplets, **1/2**, and **1–4 Bars**. |
-| Note Length | Sets how long each generated note lasts, from 1/32 through one 4/4 bar. |
-| Voices | **Poly** allows notes to overlap. **Mono** keeps one note at a time; when hits coincide, it chooses the highest velocity. |
-| MIDI Input | **Ignore** leaves incoming keys out of the pitch calculation. **Transpose** shifts the center relative to MIDI note 60 (C3 in Live). **Hold to Play** adds that transposition and requires a held key for output. |
+## 4. Shape harmony and timing
 
-Asteroidi is a **MIDI effect**, so its output needs an instrument after it to make sound. Incoming MIDI keys can steer or gate the generated notes; they are not the sound source.
+- **Harmony** — Set Voices to Poly, choose Triad and enable Voice leading. Use Avoid repeats and Max leap to control the top-level melody. A zero leap limit disables the restriction. Click the small keyboard to make a custom scale.
+- **Weights** — Lower the weight of an infrequent note or set it to zero to exclude it. Weights follow the root.
+- **Timing** — Try 1/16 quantization at 75%, Swing at 55% and Human at 8 ms. Compare Grid and Beats for fixed lengths, then try Impact, Travel or Legato.
+- **MIDI Input** — Ignore plays without a controller. Transpose shifts the pitch centre relative to C3. Hold to Play requires a held note. Chord Follow uses the pitch classes you hold.
 
-## Patterns and capturing MIDI
+## 5. Perform and save a variation
 
-| Control | What it does |
-|---|---|
-| Pattern | **Unlocked** allows new random seeds when the cloud scatters. **Locked** makes the scatter sequence repeat from the stored seed. |
-| Seed | Stores the pattern seed. Entering a value restarts the starting cloud for that seed. |
-| Restart | Restores the starting cloud from the stored seed and resets Auto Scatter’s bar count. |
-| Capture MIDI: 4 Bars / 8 Bars | Creates a MIDI clip from the latest generated notes in the **first empty Session clip slot on Asteroidi’s track**. |
+Click **Set A**. Try **Mutate** for a partial change or **Scatter** for a fresh field. Click **Set B** and drag the slider between A and B to blend the settings. Click **A** or **B** to return to a stored state. Use **Undo** and **Redo** to explore recent changes. Snapshots and history are temporary.
 
-To save a phrase, let Asteroidi play for at least four or eight bars, then click the matching **Capture MIDI** button. The button reports the destination scene. A captured clip contains MIDI notes for editing; the device continues generating notes, so stop or mute Asteroidi if you want to hear only the clip.
+**Reverse** turns the particles around. **Burst** speeds them up for a beat, and **Pull** briefly strengthens gravity. **Freeze** pauses the field and releases notes. **Resume** continues from those positions. **Stop** also clears held input and pending notes. **Play** resumes the device using the selected clock without starting Live itself.
+
+Star a factory preset to find it under **Library → Favourites**. The bank includes 22 Classic presets and 64 adapted from the native version. Use **Save preset** to keep your own settings and planets in a JSON file. Shift-click a tab parameter to pin it across preset changes. Use **Harmony → Lock seed** to preserve the seed while browsing. Pattern Lock and Restart let you replay a seeded field.
+
+## 6. Capture the phrase
+
+1. Open **Capture** and let a phrase develop for at least four bars. The piano roll shows the last eight beats.
+2. Click **4 bars** to create a Session clip on the same track. For other lengths, select 1, 2, 4, 8 or 16 bars and click **Session clip**. Enable Full bars to leave out a partial ending.
+3. To hear the clip on its own, copy it to another MIDI track with an instrument and stop Asteroidi. Edit the clip as you would any recorded part.
+4. **Export .mid** writes a file with the current tempo and individual wall channels. Direct Session clips omit channel data. On macOS, keep the optional **asteroidi.drag.mxo** beside the device and click **Drag · macOS** to prepare a floating MIDI tile. The helper is locally signed and has not been notarized. If unavailable, use Export .mid.
 
 ## If you hear silence
 
-Check that Live’s transport is running, an instrument follows Asteroidi, **Hit Chance** is above zero, and **MIDI Input** is not set to **Hold to Play** without a held key. Use **Scatter** or a factory preset to start a fresh cloud. If **Capture MIDI** reports “No notes yet,” let the device generate some hits first. If it reports “No empty clip slot,” add an empty Session scene or free a clip slot on the same MIDI track.
+Check the instrument after Asteroidi, Density, Hit Chance and the selected MIDI input mode. Try **Ignore** with **Moonlit Keys**. If the status says **Waiting for Live**, start Live or select **Timing → Clock → Internal**. If capture reports no empty clip slot, add an empty Session scene and try again.
