@@ -4,11 +4,13 @@
 
 For future releases of Asteroidi, Genesi (including Voice Receiver), and Emberfield, include an unchanged copy of [LICENSE-BASSIMAT.md](../LICENSE-BASSIMAT.md) at the root of each ZIP, next to the `.amxd` device(s), intended presets and the relevant installation guide. Include any third-party license notices, sources or other required materials for that release. A standalone `.amxd` redistributed outside this repository must be accompanied by the applicable license and notices.
 
+The downloads labeled bsl-1.1 update the accompanying terms and guides only. The original device bytes are unchanged. Keep the legacy archives intact. See [SHA-256 checksums](../SHA256SUMS).
+
 ## Release contents
 
 | Package | Include |
 | --- | --- |
-| Asteroidi | `Asteroidi.amxd`, any included presets, tutorial, Bassimat license and applicable notices |
+| Asteroidi | `Asteroidi 2.0.amxd` or the original `Asteroidi.amxd`, any included presets, tutorial, Bassimat license and applicable notices |
 | Genesi | `Genesi.amxd`, `Genesi Voice Receiver.amxd` where included, any presets, tutorial, Bassimat license and applicable notices |
 | Emberfield | `Emberfield.amxd`, intended Live presets, installation guide, Bassimat license and applicable notices |
 
