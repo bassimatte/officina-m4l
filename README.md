@@ -10,9 +10,9 @@ Turn bouncing particles into MIDI melodies and chords. Give each wall its own pi
 
 Requires Ableton Live 12 with Max for Live and Max 9. Unzip the package and place **Asteroidi 2.0.amxd** before an instrument on a MIDI track. The optional macOS helper adds MIDI drag and drop.
 
-- [Download Asteroidi 2.0 (.zip)](https://raw.githubusercontent.com/bassimatte/officina-m4l/main/Asteroidi-2.0-for-Max-for-Live.zip)
+- [Download Asteroidi 2.0 (.zip)](https://raw.githubusercontent.com/bassimatte/officina-m4l/main/Asteroidi-2.0-bsl-1.1.zip)
 - [Read the tutorial](docs/asteroidi-tutorial.md) · [Source and build notes](Asteroidi%202%20Source/README.md) · [Bassimat Software License](LICENSE-BASSIMAT.md)
-- [Original Asteroidi for existing sets](Asteroidi.amxd) · [Original tutorial](docs/asteroidi-classic.md)
+- [Original Asteroidi package with license](Asteroidi-classic-bsl-1.1.zip) · [Original Asteroidi for existing sets](Asteroidi.amxd) · [Original tutorial](docs/asteroidi-classic.md)
 
 ## Genesi
 
@@ -22,6 +22,7 @@ Genesi is a generative MIDI sequencer that turns a grid of evolving cells into m
 
 Use Genesi with Ableton Live 12 and Max for Live. Place it before an instrument on a MIDI track and start Live’s transport. A fresh instance starts with Brian’s Brain driving the grid and Voice A playing quarter notes in C major pentatonic.
 
+- [Download Genesi, Voice Receiver, guide and license](Genesi-bsl-1.1.zip)
 - [Download Genesi.amxd](https://raw.githubusercontent.com/bassimatte/officina-m4l/main/Genesi.amxd)
 - [Download Genesi Voice Receiver.amxd](https://raw.githubusercontent.com/bassimatte/officina-m4l/main/Genesi%20Voice%20Receiver.amxd)
 - [Read the Genesi tutorial](docs/genesi-tutorial.md)
@@ -45,7 +46,7 @@ Install the included `plateau~.mxo` external before opening the device. The `.am
 
 Emberfield is a stereo spectral delay that lets repeats spread into neighboring frequencies. Shape the tail with Diffusion and Tilt, sweep feedback across the stereo field, or freeze the spectrum into a moving texture. The live heat map shows the frequency content of the repeats as they evolve.
 
-- [Download Emberfield and eight Live presets](Emberfield-for-Max-for-Live.zip)
+- [Download Emberfield and eight Live presets](Emberfield-bsl-1.1.zip)
 - [Download Emberfield.amxd](Emberfield.amxd)
 - [Read the installation and controls guide](docs/emberfield-guide.md)
 - [Bassimat Software License](LICENSE-BASSIMAT.md)
@@ -78,4 +79,4 @@ Officina is a multi-license collection. The following terms apply to each device
 
 Asteroidi, Genesi and Emberfield can be used free of charge for personal and professional creative work, including commercial use of your own original musical output without royalties or mandatory attribution. Non-commercial redistribution of the covered software requires attribution and preservation of the license and notices; commercial redistribution or incorporation into a commercial software product or service requires prior written permission. The respective licenses of other devices, third-party components and separately licensed assets remain unaffected. Previously granted rights are preserved.
 
-For future releases of the three Bassimat devices, include `LICENSE-BASSIMAT.md` and any applicable third-party notices alongside the devices and presets. See [packaging guidance](docs/packaging.md). Existing downloadable device and ZIP files are unchanged.
+The bsl-1.1 ZIPs include the updated license and unchanged device files. [Verify the checksums](SHA256SUMS). For future releases include `LICENSE-BASSIMAT.md` and any applicable third-party notices alongside the devices and presets. See [packaging guidance](docs/packaging.md). Previous packages remain available under their original terms.
