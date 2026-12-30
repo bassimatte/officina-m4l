@@ -80,3 +80,11 @@ Officina is a multi-license collection. The following terms apply to each device
 Asteroidi, Genesi and Emberfield can be used free of charge for personal and professional creative work, including commercial use of your own original musical output without royalties or mandatory attribution. Non-commercial redistribution of the covered software requires attribution and preservation of the license and notices; commercial redistribution or incorporation into a commercial software product or service requires prior written permission. The respective licenses of other devices, third-party components and separately licensed assets remain unaffected. Previously granted rights are preserved.
 
 The bsl-1.1 ZIPs include the updated license and unchanged device files. [Verify the checksums](SHA256SUMS). For future releases include `LICENSE-BASSIMAT.md` and any applicable third-party notices alongside the devices and presets. See [packaging guidance](docs/packaging.md). Previous packages remain available under their original terms.
+
+## Listening guides and FAQs
+
+- [Asteroidi 2.0 · Max for Live](https://bassimatte.github.io/guides/asteroidi/)
+- [Genesi · Max for Live](https://bassimatte.github.io/guides/genesi/)
+- [Anello · Max for Live](https://bassimatte.github.io/guides/anello/)
+- [Plateau for Live · Max for Live](https://bassimatte.github.io/guides/plateau-live/)
+- [Emberfield for Live · Max for Live](https://bassimatte.github.io/guides/emberfield-live/)
